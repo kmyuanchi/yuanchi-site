@@ -43,6 +43,17 @@
   }
   .qr__hero h1{margin:0 0 6px;font-size:26px;letter-spacing:.5px;color:#fff}
   .qr__hero p{margin:0;color:#d8e8f1;font-size:14px}
+  .qr__hero .hero-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+  .dl-btn{
+    display:inline-flex;align-items:center;gap:8px;
+    background:#fff;color:var(--qr-brand);
+    padding:9px 15px;border-radius:9px;
+    font-size:13px;font-weight:700;text-decoration:none;
+    white-space:nowrap;transition:.15s;
+  }
+  .dl-btn:hover{background:var(--qr-brand-soft);transform:translateY(-1px)}
+  .dl-btn svg{width:16px;height:16px;flex:none}
+  @media print{ .dl-btn{display:none} }
   .meta{margin-top:14px;display:flex;flex-wrap:wrap;gap:10px}
   .meta span{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.18);padding:5px 11px;border-radius:999px;font-size:12px}
   .panel{background:var(--qr-card);border:1px solid var(--qr-line);border-radius:12px;padding:20px 22px;margin-top:18px;box-shadow:var(--qr-shadow)}
@@ -151,12 +162,18 @@
     <div class="qr">
       <div class="qr__wrap">
 <div class="qr__hero">
-  <h1>Resimac 产品速查表 · 甲方选型版</h1>
+  <div class="hero-top">
+    <h1>Resimac 产品速查表</h1>
+    <a class="dl-btn" href="assets/pdf/resimac-product-collection.pdf" download="Resimac 产品合集.pdf" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      下载《Resimac 产品合集》PDF
+    </a>
+  </div>
   <p>先按“问题类型”筛，再按“工况关键词”查，最后锁定型号与页码。页码均为 PDF 原文件页码。</p>
   <div class="meta">
     <span>覆盖 100 / 200 / 500 系列及防腐、地坪、管道、保温体系</span>
     <span>共 <b id="totalCount">0</b> 个产品/体系</span>
-    <span>整理自《Resimac 合并版.pdf》60 页</span>
+    <span>整理自《Resimac 产品合集》</span>
   </div>
 </div>
 
