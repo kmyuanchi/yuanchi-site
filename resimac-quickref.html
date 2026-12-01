@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resimac 产品速查表 · 昆明远驰商贸有限公司</title>
+  <meta name="description" content="Resimac 高性能涂层产品速查表，按问题类型、工况关键词快速检索产品型号与参数，供客户选型与技术方案初筛。" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <style>
+
+  .qr{
+    --qr-bg:#f6f7f9;
+    --qr-card:#ffffff;
+    --qr-ink:#1c2430;
+    --qr-muted:#637083;
+    --qr-line:#dfe4ea;
+    --qr-brand:#0f5f8f;
+    --qr-brand-soft:#e7f2f8;
+    --qr-accent:#b35818;
+    --qr-accent-soft:#fdf0e5;
+    --qr-good:#18745a;
+    --qr-good-soft:#e7f4ef;
+    --qr-warn:#9a5b00;
+    --qr-warn-soft:#fff5df;
+    --qr-shadow:0 2px 10px rgba(20,35,55,.06);
+  }
+  *{box-sizing:border-box}
+  .qr{
+    margin:0;
+    background:var(--qr-bg);
+    color:var(--qr-ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    line-height:1.55;
+    font-size:14px;
+  }
+  .qr__wrap{max-width:1480px;margin:0 auto;padding:28px 24px 56px}
+  .qr__hero{
+    background:linear-gradient(135deg,#0f5f8f 0%,#123b58 100%);
+    color:#fff;
+    padding:28px 32px;
+    border-radius:14px;
+    box-shadow:var(--qr-shadow);
+  }
+  .qr__hero h1{margin:0 0 6px;font-size:26px;letter-spacing:.5px;color:#fff}
+  .qr__hero p{margin:0;color:#d8e8f1;font-size:14px}
+  .meta{margin-top:14px;display:flex;flex-wrap:wrap;gap:10px}
+  .meta span{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.18);padding:5px 11px;border-radius:999px;font-size:12px}
+  .panel{background:var(--qr-card);border:1px solid var(--qr-line);border-radius:12px;padding:20px 22px;margin-top:18px;box-shadow:var(--qr-shadow)}
+  .panel h2{margin:0 0 12px;font-size:17px;color:var(--qr-ink)}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+  .step{border-left:4px solid var(--qr-brand);background:var(--qr-brand-soft);padding:12px 14px;border-radius:0 8px 8px 0}
+  .step b{display:block;color:var(--qr-brand);margin-bottom:4px}
+  .quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+  .qr button{
+    font:inherit;
+    cursor:pointer;
+    border:1px solid var(--qr-line);
+    background:#fff;
+    color:var(--qr-ink);
+    padding:7px 12px;
+    border-radius:8px;
+    transition:.15s;
+  }
+  .qr button:hover{border-color:var(--qr-brand);color:var(--qr-brand)}
+  .qr button.active{background:var(--qr-brand);border-color:var(--qr-brand);color:#fff}
+  .qr button.q{background:var(--qr-accent-soft);border-color:#f0d4bd;color:var(--qr-accent)}
+  .qr button.q:hover{background:var(--qr-accent);color:#fff;border-color:var(--qr-accent)}
+  .toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:14px 0}
+  .qr input[type="search"]{
+    flex:1 1 320px;
+    min-width:220px;
+    padding:10px 12px;
+    border:1px solid var(--qr-line);
+    border-radius:9px;
+    font:inherit;
+    background:#fff;
+  }
+  .qr input[type="search"]:focus{outline:2px solid var(--qr-brand-soft);border-color:var(--qr-brand)}
+  .count{color:var(--qr-muted);font-size:13px;white-space:nowrap}
+  .tablebox{overflow:auto;border:1px solid var(--qr-line);border-radius:10px;background:#fff}
+  .qr table{border-collapse:collapse;width:100%;min-width:1180px}
+  .qr thead th{
+    position:sticky;top:0;z-index:2;
+    background:#edf2f6;
+    color:#24384b;
+    text-align:left;
+    font-weight:700;
+    padding:11px 12px;
+    border-bottom:2px solid #ccd7e0;
+    white-space:nowrap;
+  }
+  .qr tbody td{padding:11px 12px;border-bottom:1px solid var(--qr-line);vertical-align:top}
+  .qr tbody tr:hover{background:#fafcfd}
+  .qr tbody tr:last-child td{border-bottom:none}
+  .code{font-weight:800;color:var(--qr-brand);white-space:nowrap}
+  .cat{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--qr-brand-soft);color:var(--qr-brand);font-size:12px;white-space:nowrap}
+  .tag{display:inline-block;padding:1px 7px;border:1px solid var(--qr-line);border-radius:6px;color:var(--qr-muted);font-size:12px;margin:2px 4px 2px 0;background:#fbfcfd}
+  .page{color:var(--qr-muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .note{color:var(--qr-warn);font-size:12px}
+  .combo{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+  .combo div{border:1px solid var(--qr-line);border-radius:10px;padding:13px 15px;background:#fbfcfd}
+  .combo b{color:var(--qr-brand)}
+  .combo p{margin:5px 0 0;color:var(--qr-muted)}
+  .warn{background:var(--qr-warn-soft);border:1px solid #f0dcb2;border-radius:10px;padding:13px 16px;color:#6d4a10}
+  .warn b{color:var(--qr-warn)}
+  .qr__foot{margin-top:18px;color:var(--qr-muted);font-size:12px;text-align:center}
+  @media print{
+    .qr{background:#fff}
+    .qr__wrap{max-width:none;padding:0}
+    .toolbar,.quick{display:none}
+    .panel,.qr__hero{box-shadow:none;break-inside:avoid}
+    .tablebox{overflow:visible;border:none}
+    .qr table{min-width:0;font-size:11px}
+    .qr thead th{position:static}
+  }
+
+  /* 页面与站点导航的衔接 */
+  .qr-page { padding: 30px 0 20px; }
+  @media (max-width: 720px) { .qr__wrap { padding-left: 16px; padding-right: 16px; } }
+  </style>
+</head>
+<body>
+
+  <!-- ===== Header ===== -->
+  <header class="header">
+    <div class="container nav">
+      <a class="brand" href="index.html" aria-label="昆明远驰商贸有限公司">
+        <span class="brand__mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg>
+        </span>
+        <span class="brand__text">
+          <span class="brand__name">昆明远驰</span>
+          <span class="brand__sub">KUNMING YUANCHI</span>
+        </span>
+      </a>
+      <nav class="nav__links" id="navLinks">
+        <a href="index.html">首页</a>
+        <a href="about.html">关于我们</a>
+        <a href="products.html">产品服务</a>
+        <a href="resimac.html">Resimac 高性能涂层</a>
+        <a href="resimac-quickref.html" class="active">产品速查表</a>
+        <a href="cases.html">成功案例</a>
+        <a href="contact.html">联系我们</a>
+        <a href="contact.html" class="btn btn--primary nav__cta">立即咨询</a>
+      </nav>
+      <button class="nav__toggle" id="navToggle" aria-label="菜单"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main class="qr-page">
+    <div class="qr">
+      <div class="qr__wrap">
+<div class="qr__hero">
+  <h1>Resimac 产品速查表 · 甲方选型版</h1>
+  <p>先按“问题类型”筛，再按“工况关键词”查，最后锁定型号与页码。页码均为 PDF 原文件页码。</p>
+  <div class="meta">
+    <span>覆盖 100 / 200 / 500 系列及防腐、地坪、管道、保温体系</span>
+    <span>共 <b id="totalCount">0</b> 个产品/体系</span>
+    <span>整理自《Resimac 合并版.pdf》60 页</span>
+  </div>
+</div>
+
+<section class="panel">
+  <h2>甲方三步选型法</h2>
+  <div class="steps">
+    <div class="step"><b>第一步：看问题</b>漏、磨、蚀、高温、水下、内衬、地坪、管道、凝露，先选一个入口。</div>
+    <div class="step"><b>第二步：看介质与温度</b>明确化学品、浓度、温度、是否含固体颗粒、是否饮用水/含氯。</div>
+    <div class="step"><b>第三步：看施工条件</b>能否动火、能否喷砂、是否带油、是否水下、是否需要快速回填。</div>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>快捷工况入口</h2>
+  <div class="quick" id="quickBox">
+    <button class="q" data-q="磷酸">磷酸储罐</button>
+    <button class="q" data-q="硫酸">硫酸</button>
+    <button class="q" data-q="海水">海水/含氯</button>
+    <button class="q" data-q="含油">含油表面</button>
+    <button class="q" data-q="水下">水下施工</button>
+    <button class="q" data-q="饮用水">饮用水</button>
+    <button class="q" data-q="汽蚀">水泵汽蚀</button>
+    <button class="q" data-q="混凝土">混凝土/地坪</button>
+    <button class="q" data-q="250">250℃高温</button>
+    <button class="q" data-q="65吨">重载地坪</button>
+    <button class="q" data-q="不动火">不动火</button>
+    <button class="q" data-q="VOC">VOC治理</button>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>产品检索</h2>
+  <div class="toolbar">
+    <input type="search" id="search" placeholder="输入产品号、介质、设备或工况，例如：511、磷酸、叶轮、法兰、VOC">
+    <span class="count" id="count">显示全部</span>
+  </div>
+  <div class="quick" id="catBox"></div>
+  <div style="height:12px"></div>
+  <div class="tablebox">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:120px">产品</th>
+          <th style="width:118px">类别</th>
+          <th style="width:220px">解决什么问题</th>
+          <th style="width:280px">关键参数</th>
+          <th style="width:270px">典型设备 / 工况</th>
+          <th style="width:200px">施工条件</th>
+          <th style="width:86px">PDF页</th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>常见组合方案</h2>
+  <div class="combo">
+    <div><b>水泵 / 叶轮节能修复</b><p>201 重塑汽蚀缺损 → 202 做抗磨流体金属 → 203 超滑面层提升流量与泵效。</p></div>
+    <div><b>换热器管板 / 端盖</b><p>201 填补腐蚀坑 → 203 超滑涂层；大面积缺损可先 101/201 重塑再涂 203。</p></div>
+    <div><b>化学储罐内衬</b><p>低浓度用 501；饮用水/含氯用 507；高浓度酸用 511；50–110℃ 用 512；高温+固体冲刷用 513。</p></div>
+    <div><b>管道泄漏与补强</b><p>紧急渗漏用 104/108；带压钢板粘接用 101+301；高温/磨损介质用 204XHT 或 204HD。</p></div>
+    <div><b>罐底裙 / 冷却箱渗漏</b><p>水下或潮湿表面用 106 快固水下修补剂；小孔异形面可先用 105 水下堵漏棒填充。</p></div>
+    <div><b>低温设备凝露 / CUI</b><p>560 快固版做防凝露与保温；100–240℃ 热表面可用 530 热固化涂层做在线防腐。</p></div>
+    <div><b>重载 / 化学品地面</b><p>507 可过 65 吨车辆；511 可过 45 吨叉车且耐强酸强碱；593 用于防静电洁净车间。</p></div>
+    <div><b>不动火 / 危险区域</b><p>优先 101、104、106、108、530；避免焊接热作业，但须核对现场 HSSE 许可。</p></div>
+  </div>
+</section>
+
+<section class="panel warn">
+  <b>使用前必读：</b>本表按厂商样本整理，参数与案例均为样本口径，不构成最终选型承诺。用于投标或施工方案前，须向厂家索取正式 TDS/SDS、检测报告、授权书，并针对实际介质（尤其含氟湿法磷酸、固含量、温度、压力、搅拌与负压工况）出具书面兼容性确认。样本中 203 操作时限写作“25 小时”、101 机加工写作“2 分钟”，需向厂家核实。
+</section>
+
+<div class="qr__foot">整理用途：客户快速选型 / 技术方案初筛 · 数据以原厂最新技术资料为准</div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="index.html">
+            <span class="brand__mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg></span>
+            <span class="brand__text"><span class="brand__name">昆明远驰</span><span class="brand__sub">KUNMING YUANCHI</span></span>
+          </a>
+          <p class="footer__about">昆明远驰商贸有限公司 — 工业设备修复与腐蚀防护服务商，专注让设备更耐用、让生产更绿色。</p>
+        </div>
+        <div>
+          <h4>快速导航</h4>
+          <ul class="footer__links">
+            <li><a href="index.html">首页</a></li>
+            <li><a href="about.html">关于我们</a></li>
+            <li><a href="products.html">产品服务</a></li>
+            <li><a href="resimac.html">Resimac 高性能涂层</a></li>
+            <li><a href="resimac-quickref.html">产品速查表</a></li>
+            <li><a href="cases.html">成功案例</a></li>
+            <li><a href="contact.html">联系我们</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>业务方向</h4>
+          <ul class="footer__links">
+            <li><a href="products.html">设备修复与节能</a></li>
+            <li><a href="products.html">防腐内衬与涂层</a></li>
+            <li><a href="products.html">VOC 治理与环保</a></li>
+            <li><a href="products.html">特种修复与粘接</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>联系我们</h4>
+          <ul class="footer__contact">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>电话：18593137582（王经理）</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="m4 7 8 6 8-6"/></svg><span>邮箱：wei2014wei@hotmail.com</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© <span id="year">2026</span> 昆明远驰商贸有限公司　版权所有</span>
+        <span>工业设备修复 · 腐蚀防护 · 节能环保</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+
+const products = [
+  // 100 金属修补
+  {code:'101',name:'高聚金属修补剂',cat:'金属重建',tags:['不动火','厚膜','可机加工','金属缺损'],problem:'泵壳孔洞、法兰密封面、罐缝、液压杆、轴承座、键槽、缸套等金属缺损重建',key:'一次厚膜25mm；无收缩；体积比3:1；操作30分钟；触干90分钟；固化8小时；固化后可机加工',typical:'损坏法兰、破裂泵壳、罐缝、轴承座、低温钢板粘接、碎石机轴',cond:'大部分金属表面；调料刀/刮刀涂覆；可不动火冷焊',page:'P5–7'},
+  {code:'102',name:'流体金属修补剂',cat:'金属重建',tags:['点蚀','防滑','刷涂','金属缺损'],problem:'重塑最深3mm点蚀区域，修复受损金属表面并做防滑',key:'一次膜厚3mm；无收缩；操作30分钟；触干90分钟；固化8小时；加骨料可防滑',typical:'传送带滚轴、金属甲板与楼梯、受腐铁板、罐座填料',cond:'刷涂或刮刀；适合浅层缺损',page:'P5,P8'},
+  {code:'103',name:'快固棒状金属修补剂',cat:'紧急堵漏',tags:['快固','紧急','单组份','可机加工'],problem:'泄漏管道、穿孔泵阀壳、罐缝、法兰的紧急封堵',key:'单组份；操作5分钟；30分钟完全固化；可钻孔、攻丝、打磨、机加工',typical:'裂缝泵、穿孔泵/阀壳、泄漏管道与法兰',cond:'佩戴手套手涂；金属/塑料表面',page:'P5,P9'},
+  {code:'104',name:'低处理流体金属修补剂',cat:'紧急堵漏',tags:['含油','低处理','VOC','快固'],problem:'含油污或手工打磨表面的泄漏密封与VOC治理',key:'一次膜厚3mm；操作5分钟；触干30分钟；固化2小时；可涂覆于含油表面',typical:'变压器漏油、泄漏管接、罐缝、法兰密封面、VOC排放点',cond:'手工或机械处理表面；刮刀涂覆',page:'P5,P10'},
+  {code:'105',name:'水下堵漏棒',cat:'水下施工',tags:['水下','紧急','单组份','穿孔'],problem:'水下紧急堵漏、穿孔与异形配合面渗漏初级填充',key:'单组份；操作15分钟；90分钟固化；水下与金属粘接；可机加工',typical:'管道穿孔、异形配合面渗漏、水下补强填充',cond:'水下施工；佩戴手套手动混合',page:'P5,P11'},
+  {code:'106',name:'快固水下修补剂',cat:'水下施工',tags:['水下','快固','厚膜','不动火','钢板粘接'],problem:'水下或潮湿表面的金属重建、泄漏密封与钢板粘接',key:'一次膜厚15mm；操作5分钟；触干30分钟；水下最低固化5℃；体积比1:1',typical:'罐底裙腐蚀泄漏、冷却箱密封面、破裂泵壳、法兰面',cond:'水下或手工打磨表面；不动火低温粘接',page:'P5,P12–13'},
+  {code:'107',name:'长操作时限金属修补剂',cat:'金属重建',tags:['长操作期','热带','厚膜','可机加工'],problem:'暖热环境或大面积施工时的金属缺损重建',key:'一次膜厚20mm；操作60分钟；触干5小时；12小时可机加工；18小时固化',typical:'纸浆机磨蚀、泵壳、罐缝、法兰、轴承座、键槽',cond:'热带/高温环境；调料刀或刮刀涂覆',page:'P5,P14'},
+
+  // 200 抗磨耐蚀
+  {code:'201',name:'高聚陶瓷修补剂',cat:'磨损汽蚀',tags:['汽蚀','陶瓷','厚膜','节能组合'],problem:'汽蚀、磨损、冲蚀导致的金属表面缺损与密封面腐蚀',key:'一次厚膜25mm；无收缩；体积比3:1；操作30分钟；触干90分钟；固化8小时',typical:'泵壳、叶轮、水轮机桨叶、换热器盖板、海水法兰面、分离器壳体',cond:'喷砂或打磨后刮涂；可与202/203配套',page:'P16–18'},
+  {code:'202',name:'高聚陶瓷流体金属',cat:'磨损汽蚀',tags:['陶瓷','流体','抗磨','防腐'],problem:'严重磨蚀、冲蚀、腐蚀表面的重塑与防护',key:'单层0.4mm，刷涂2层；无收缩；操作25分钟；触干3小时；固化6小时',typical:'油冷器管板、大型水泵叶轮、海水过滤器、真空泵叶轮、管道内衬',cond:'喷砂处理后刷涂',page:'P16,P19–20'},
+  {code:'203',name:'陶瓷超滑涂层',cat:'节能增效',tags:['超滑','节能','流量','抗汽蚀'],problem:'通过高光泽光滑面层增加流量、提升泵效并抗气蚀',key:'单层0.3mm，刷涂2层；高硬度；高光泽；耐化学性极佳；样本操作时限标注25小时需核实',typical:'中开泵、离心机、换热器管板/端盖/水箱、水泵过流面',cond:'喷砂至SA2.5后刷涂；常与201配套',page:'P16,P21–22'},
+  {code:'204 HD',name:'陶瓷抗磨修补剂',cat:'磨损汽蚀',tags:['砂浆','骨料','厚膜','浆液'],problem:'砂浆、骨料、泥浆等强磨蚀工况的表面重建',key:'一次膜厚6–8mm；无收缩；操作50–60分钟；触干4小时；固化8小时',typical:'脱硫浆液管道、搅拌器叶轮、滑槽料斗、短节、研磨器、泥浆泵',cond:'喷砂后刮涂；可再覆202',page:'P16,P23–24'},
+  {code:'204XHT',name:'高温陶瓷抗磨修补剂',cat:'高温耐磨',tags:['高温','粉尘','风机','耐磨'],problem:'高温粉尘、水汽混合物料及高温含颗粒介质的磨损修复',key:'一次膜厚6–8mm；陶瓷颗粒；耐磨抗骨料；用于高温工况',typical:'冶金集尘管、火电厂风机、叶轮及壳体、管线薄弱点',cond:'打磨处理后施工',page:'P25,P53'},
+  {code:'205 HT',name:'高温陶瓷流体涂层',cat:'高温耐磨',tags:['130℃','碳氢','陶瓷','流体'],problem:'高温碳氢化合物、碱性液体与含砂介质的腐蚀磨损防护',key:'单层0.5–0.6mm，共2层；浸泡耐温130℃；操作25分钟；触干3小时；固化6小时',typical:'工艺处理容器、氨蒸馏塔、海水过滤器、化学品储罐、泵及输送系统',cond:'喷砂处理后刷涂/辊涂',page:'P16,P26–27'},
+  {code:'206 HTA',name:'耐高温酸环境涂层',cat:'高温耐磨',tags:['110℃','耐酸','烟气','环氧酚醛'],problem:'高温酸性介质、SO₂烟气及高浓化学品的腐蚀防护',key:'单层0.5–0.6mm，共2层；连续浸泡耐110℃；耐酸及高浓工业化学品',typical:'电厂烟囱、除盐水罐、工艺容器、化学品储罐、管道内衬',cond:'喷砂后刷涂/辊涂',page:'P16,P28'},
+  {code:'207 XHT',name:'耐高温强腐蚀环境涂层',cat:'高温耐磨',tags:['180℃','强腐蚀','耐磨','共聚树脂'],problem:'高温强腐蚀并伴随磨损的金属表面防护',key:'单层0.25–0.3mm，共2层；浸泡最高180℃；操作90分钟；触干20小时；固化3天',typical:'高温化学侵蚀设备、强腐蚀磨蚀部位',cond:'刷涂或辊涂；固化时间较长',page:'P16'},
+  {code:'208 UW',name:'水下陶瓷耐磨修补涂层',cat:'水下施工',tags:['水下','海洋','飞溅区','低处理'],problem:'海洋钢桩、支架及飞溅区的水下长效防腐与耐磨',key:'双组份弹性环氧；水下单层施工；低表面处理；弹性漆膜耐磨',typical:'北海油田支撑桩、新建钢桩装配损伤、海洋钢结构',cond:'高压水清理后水下刮涂',page:'P29'},
+  {code:'209',name:'抗冲击耐磨涂层',cat:'磨损汽蚀',tags:['弹性','骨料','泥浆','冲击'],problem:'抗骨料、泥浆及粉体冲击造成的磨蚀',key:'双组份无溶剂弹性聚氨酯；涂覆2–3mm；坚硬且有弹性',typical:'溜槽料斗、连接管、研磨器、搅拌器叶片、皮带托滚、骨料筛机',cond:'喷砂处理后涂覆',page:'P30'},
+
+  // 500 内衬
+  {code:'501 CRSG',name:'低浓度浸泡涂层',cat:'储罐内衬',tags:['低浓度','海水','饮用水','低表面处理'],problem:'低浓度工业化学品、海水、饮用水及污水罐体内衬',key:'2×250μm；浸泡5–40℃；耐盐水/原油/柴油/20%盐酸/30%磷酸/50%氢氧化钠；干态耐温200℃、湿态80℃',typical:'溶剂回收罐、加药泵基础、海水管线、饮用水引水廊、二沉池围堰',cond:'金属喷砂SA2.5或机械ST3；混凝土打磨并涂503底胶',page:'P32,P34,P42'},
+  {code:'501 CRXL',name:'低浓度浸泡涂层·长时版',cat:'储罐内衬',tags:['长操作期','低浓度','喷涂'],problem:'较大面积低浓度化学品储罐/管线内衬，需更长操作时限',key:'2×250μm；操作60分钟（20℃）；施工温度10–50℃；湿态耐温80℃',typical:'冷却水罐、污水罐、海水管线',cond:'刷涂/滚涂/真空喷涂',page:'P33,P42'},
+  {code:'501 ARXL',name:'耐磨型低浓度浸泡涂层',cat:'储罐内衬',tags:['含固体','耐磨','低浓度'],problem:'含固体颗粒的低浓度化学品罐体/容器内衬',key:'2×400μm湿膜；施工10–50℃；耐磨0.09cc loss；湿态耐温80℃',typical:'球磨机、化学泥浆罐、含砂水/酸介质',cond:'金属喷砂SA2.5；混凝土需底胶',page:'P35,P42'},
+  {code:'507 DWPU',name:'饮用水接触聚氨酯涂层',cat:'储罐内衬',tags:['饮用水','含氯','次氯酸钠','聚氨酯'],problem:'饮用水、泳池、污水及含氯/氯化剂介质内衬',key:'刷涂2×400μm；喷涂1000–1500μm；耐湿氯30℃/氯胺35℃/次氯酸钠15% 30℃；操作25分钟',typical:'泳池溢流、污水罐、饮用水罐',cond:'金属喷砂SA2.5；混凝土需配套底胶；施工10–35℃',page:'P36,P42'},
+  {code:'511 UCEN',name:'抗化学腐蚀涂层',cat:'储罐内衬',tags:['高浓度','强酸','磷酸','硫酸'],problem:'高浓度工业化学品浸泡条件下的储罐与工艺容器内衬',key:'2×500μm；耐98%硫酸40℃/75%磷酸45℃/36%盐酸35℃/蒸汽180℃；干态200℃、湿态90℃；操作25分钟',typical:'硫酸工艺储罐、化学品储罐、工艺处理容器、耐酸地坪',cond:'喷砂SA2.5、粗糙度75μm；混凝土涂503底胶',page:'P37,P42,P49'},
+  {code:'512 UCEN 90',name:'抗高温化学腐蚀涂层',cat:'储罐内衬',tags:['高温','高浓度','磷酸','蒸汽'],problem:'50–110℃高浓度化学品及蒸汽环境内衬',key:'刷涂2×500μm或喷涂1000–1250μm；耐98%硫酸75℃/75%磷酸90℃/蒸汽220℃；湿态130℃；操作20分钟',typical:'化学池、去离子水罐、高温工艺容器',cond:'喷砂SA2.5；可刮刀或伴热型双组份喷涂',page:'P38,P42'},
+  {code:'512 UCEN 90 XL',name:'高温抗化学腐蚀涂层·长时版',cat:'储罐内衬',tags:['高温','长操作期','喷涂'],problem:'50–90℃高浓化学介质，需延长施工窗口的场合',key:'2×500μm；操作40分钟；最短复涂8小时；耐75%磷酸90℃/98%硫酸75℃/蒸汽200℃',typical:'工艺处理容器、盐水罐、高温化学罐',cond:'刷涂/滚涂/标准真空喷涂；施工10–40℃',page:'P39,P42'},
+  {code:'513 AREN',name:'抗高温耐磨耐化学涂层',cat:'储罐内衬',tags:['含固体','高温','耐磨','强酸'],problem:'高温强腐蚀且含固体颗粒冲刷的罐体内衬',key:'2×500μm；耐98%硫酸75℃/75%磷酸90℃/蒸汽200℃；Taber磨损0.08cc loss；湿态130℃',typical:'化学泥浆罐、含砂盐酸罐、高温磨蚀介质容器',cond:'喷砂SA2.5；混凝土涂503底胶',page:'P40,P42'},
+
+  // 外防腐体系
+  {code:'503',name:'干燥混凝土底胶',cat:'外防腐',tags:['混凝土','底胶','低发射率'],problem:'干燥混凝土/水泥基面的封闭与附着力提升',key:'膜厚0.1–0.15mm；含水率低于8%；操作25–30分钟；最短复涂6小时',typical:'混凝土地面、罐基础、围堰、电厂地坪',cond:'打磨或磨削；刷涂/滚涂/喷涂',page:'P44'},
+  {code:'505',name:'湿表面混凝土底胶',cat:'外防腐',tags:['湿表面','混凝土','底胶'],problem:'潮湿混凝土基面施工前的底涂',key:'膜厚0.1–0.15mm；可涂覆含水率低于25%的混凝土；操作45分钟',typical:'潮湿地面、罐区围堰、渗漏混凝土结构',cond:'机械处理后施工',page:'P44'},
+  {code:'506',name:'金属材底胶',cat:'外防腐',tags:['金属','底胶','溶剂型'],problem:'钢铁与金属表面薄膜底涂，提升后续涂层附着',key:'膜厚0.1mm；操作2小时；最短复涂8小时；最长36小时',typical:'金属结构、罐体外表面、老涂层修补',cond:'手工/机械处理ST2–ST3或高压冲洗WJ4–WJ3',page:'P44'},
+  {code:'530 HA100',name:'单组分热固化涂层',cat:'高温防腐',tags:['在线施工','100–240℃','CUI','热固化'],problem:'高温热表面在线防腐、保温层下腐蚀（CUI）治理',key:'100–240℃热表面；75–125μm/层；150–170℃下约3分钟固化；100℃触干50分钟、160℃触干90秒',typical:'热管线阀门短节、油管接口、反应槽顶盖、在线喷涂',cond:'手工或机械处理；刷涂/滚涂/喷涂；须加热激活',page:'P43–44'},
+  {code:'508',name:'耐紫外线聚氨酯面层',cat:'外防腐',tags:['耐UV','面层','劳氏颜色'],problem:'外表面涂层的耐紫外线与保色保护',key:'75–125μm/层；操作2小时；最短复涂1.5小时；可调劳氏/英标颜色',typical:'罐体外壁、钢结构、管道外防腐面层',cond:'涂覆于503/505/501/506之后',page:'P44'},
+  {code:'554 RB',name:'单组分厚型防水涂层',cat:'外防腐',tags:['防水','5℃固化','耐暴雨','丙烯酸'],problem:'低温环境下的外表面防水与快速耐雨',key:'膜厚1mm；5℃可固化；耐暴雨15分钟；触干1–2小时',typical:'混凝土/金属外表面、罐体基座、围堰',cond:'手工或机械处理；可覆于501/506后',page:'P44'},
+  {code:'555',name:'低处理活性水基丙烯酸涂层',cat:'外防腐',tags:['水性','低处理','弹性','可定制色'],problem:'低处理基面上的弹性耐候面层',key:'膜厚0.4–0.5mm；操作30分钟；最短复涂30分钟；最长无限制；可定制颜色',typical:'钢结构、混凝土、一般工业外表面',cond:'手工处理/机械处理/高压冲洗；可覆于501/506后',page:'P44'},
+
+  // 地坪
+  {code:'104 地坪',name:'低处理流体地坪涂层',cat:'地坪防腐',tags:['防滑','含油','行人','梯口'],problem:'金属梯口、甲板及易滑区域的防滑处理',key:'湿膜2mm；2–3mm铝矾土骨料；行人通行',typical:'梯口、金属甲板、楼梯',cond:'最低溶剂擦拭；建议机械打磨至ST2',page:'P46'},
+  {code:'507 地坪',name:'重载型聚氨酯地坪涂层',cat:'地坪防腐',tags:['65吨','重载','金属甲板','防滑'],problem:'重载车辆通行的金属甲板与工业地面',key:'湿膜2mm；2–3mm铝矾土骨料；可通行65吨车辆',typical:'金属甲板、重载仓库、泵基础',cond:'机械打磨ST3；建议喷砂SA2.5',page:'P46'},
+  {code:'511 地坪',name:'重载型抗化学腐蚀地坪',cat:'地坪防腐',tags:['45吨叉车','强酸','防滑','长寿命'],problem:'化学品处理区、仓库及强酸强碱地面的防腐与重载',key:'湿膜700–800μm；1mm透明石英骨料；可通行45吨叉车；耐98%硫酸/75%磷酸/36%盐酸；设计寿命7–10年',typical:'硫酸区域、加药间、罐区围堰、工业仓库',cond:'机械打磨或喷砂SA2.5；混凝土建议涂503底胶',page:'P46,P49'},
+  {code:'590',name:'环氧地面涂层',cat:'地坪防腐',tags:['45吨叉车','仓库','混凝土'],problem:'普通工业仓库与工业地面的耐磨防腐',key:'湿膜500μm；1mm石英骨料；可通行45吨叉车',typical:'仓库、工业地面、走道',cond:'混凝土打磨或喷砂后涂503底胶',page:'P46'},
+  {code:'593',name:'防静电地坪涂层',cat:'地坪防腐',tags:['防静电','洁净车间','轻叉车上','混凝土'],problem:'需要静电耗散的洁净车间与实验室地面',key:'膜厚1mm；着色石英骨料；36小时可通行（20℃）；设计寿命5–10年',typical:'制药厂、电子厂、实验室、酿酒厂车间',cond:'混凝土机械处理SSPC-SP-13；建议喷砂并涂503底胶',page:'P46,P48'},
+
+  // 管道
+  {code:'108',name:'管道增强带 75mm×3.6m',cat:'管道修复',tags:['带压','200psi','400psi','270℃','紧急'],problem:'管道漏点、减薄及高压管线缺陷的紧急包覆增强',key:'手工处理低于200psi/270℃；打磨处理低于400psi/270℃',typical:'带压管道泄漏、管线减薄、高压管线缺陷',cond:'手工或打磨处理；缠绕增强带',page:'P51'},
+  {code:'301',name:'管道增强涂层与玻璃钢带',cat:'管道修复',tags:['玻璃钢','密封','75psi','组合'],problem:'管道密封及钢板粘接体系中的增强层',key:'手工处理低于75psi/120℃；与101/302/807组合可提高承压',typical:'管道密封、钢板粘接补强、低压管线修复',cond:'手工或打磨处理',page:'P50–52'},
+  {code:'302',name:'管道增强修补材料',cat:'管道修复',tags:['修补','150psi','打磨'],problem:'管道缺陷修补与增强',key:'打磨处理低于150psi/150℃',typical:'管道局部缺陷、补强修复',cond:'打磨处理后施工',page:'P51'},
+  {code:'807',name:'增强带',cat:'管道修复',tags:['增强','组合','高压'],problem:'与302/301/101配合形成管道补强体系',key:'与302+301组合：手工处理7公斤压力、低于120℃；与101组合可至更高压',typical:'管道补强、钢板粘接后外包覆',cond:'手工或打磨处理',page:'P50'},
+  {code:'101 管道',name:'钢板粘接 / 管道补强',cat:'管道修复',tags:['钢板粘接','300psi','不动火'],problem:'用环氧修补剂进行低温钢板粘接与间隙浇筑',key:'手工低于100psi/150℃；打磨低于200psi；101+301打磨低于250psi；喷砂处理低于300psi',typical:'管道补强、罐体加强、间隙浇筑',cond:'手工/打磨/喷砂分级；不动火',page:'P52'},
+  {code:'106 管道',name:'水下快固钢板粘接',cat:'管道修复',tags:['水下','钢板粘接','100psi'],problem:'水下或潮湿条件下的钢板粘接与管道密封',key:'手工处理低于100psi/150℃；快固水下施工',typical:'水下管道、罐底裙、冷却箱',cond:'手工处理；水下施工',page:'P52'},
+  {code:'204HD 管道',name:'陶瓷抗磨钢板粘接',cat:'管道修复',tags:['耐磨','250psi','60℃'],problem:'含颗粒介质管道的磨损穿孔与减薄修复',key:'打磨处理低于250psi/60℃',typical:'含颗粒液体管道、非液体颗粒物料管道',cond:'打磨处理后施工',page:'P53'},
+  {code:'204XHT 管道',name:'高温抗磨钢板粘接',cat:'管道修复',tags:['高温','耐磨','200psi'],problem:'高温强腐蚀磨损介质管道的补强',key:'打磨低于100psi/60℃；或低于200psi/100℃',typical:'高温粉尘、含颗粒高温介质管道',cond:'打磨处理后施工',page:'P53'},
+
+  // 保温防凝露
+  {code:'560',name:'快固版保温、防凝露涂层',cat:'保温防凝露',tags:['防凝露','3mm','5℃固化','CUI'],problem:'低温设备/管线表面凝露、腐蚀及热损失',key:'单层湿膜3mm；体积比5.5:1；操作30分钟（20℃）；触干3–4小时；硬干8小时；耐干热/湿态140℃；5℃固化32小时；7mm可使3–4℃表面升至20.1℃',typical:'冷冻水管、低温罐顶、反应塔、油水分离器、蒸发器、泵基础',cond:'可涂于微潮基材；5–40℃施工；刷涂或喷涂',page:'P54–59'},
+  {code:'561',name:'长时版保温、防凝露涂层',cat:'保温防凝露',tags:['长操作期','防凝露','保温'],problem:'需要更长施工窗口的保温防凝露工程',key:'厚浆型无溶剂低发射率涂层；同系列低温固化与单层厚涂特性',typical:'大型低温设备、复杂管线',cond:'刷涂或喷涂',page:'P54'},
+  {code:'563',name:'高温型保温、防凝露涂层',cat:'保温防凝露',tags:['250℃','高温','保温','防烫伤'],problem:'最高250℃设备/管线表面的保温、防热损失与防烫伤',key:'厚浆型无溶剂低发射率涂层；适用于最高250℃表面',typical:'热管线、分离器、蒸发器、反应槽顶盖',cond:'刷涂或喷涂',page:'P54'}
+];
+
+const tbody = document.getElementById('tbody');
+const search = document.getElementById('search');
+const count = document.getElementById('count');
+const catBox = document.getElementById('catBox');
+const quickBox = document.getElementById('quickBox');
+let activeCat = '全部';
+let query = '';
+
+const cats = ['全部', ...new Set(products.map(p=>p.cat))];
+cats.forEach(c=>{
+  const b=document.createElement('button');
+  b.textContent=c;
+  b.dataset.cat=c;
+  if(c==='全部') b.classList.add('active');
+  b.addEventListener('click',()=>{
+    activeCat=c;
+    document.querySelectorAll('#catBox button').forEach(x=>x.classList.toggle('active',x.dataset.cat===c));
+    render();
+  });
+  catBox.appendChild(b);
+});
+
+document.getElementById('totalCount').textContent = products.length;
+
+quickBox.addEventListener('click',e=>{
+  const b=e.target.closest('button[data-q]');
+  if(!b) return;
+  query=b.dataset.q;
+  search.value=query;
+  activeCat='全部';
+  document.querySelectorAll('#catBox button').forEach(x=>x.classList.toggle('active',x.dataset.cat==='全部'));
+  render();
+});
+
+search.addEventListener('input',()=>{
+  query=search.value.trim();
+  render();
+});
+
+function render(){
+  const q=query.toLowerCase();
+  const list=products.filter(p=>{
+    const catOk = activeCat==='全部' || p.cat===activeCat;
+    const hay=[p.code,p.name,p.cat,p.problem,p.key,p.typical,p.cond,p.page,...p.tags].join(' ').toLowerCase();
+    return catOk && (!q || hay.includes(q));
+  });
+  tbody.innerHTML=list.map(p=>`
+    <tr>
+      <td><span class="code">${p.code}</span><br>${p.name}</td>
+      <td><span class="cat">${p.cat}</span><div style="margin-top:6px">${p.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div></td>
+      <td>${p.problem}</td>
+      <td>${p.key}</td>
+      <td>${p.typical}</td>
+      <td>${p.cond}</td>
+      <td class="page">${p.page}</td>
+    </tr>
+  `).join('');
+  count.textContent = `显示 ${list.length} / ${products.length} 项`;
+}
+
+render();
+
+  </script>
+</body>
+</html>
